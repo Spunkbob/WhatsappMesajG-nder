@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WhatsApp Mesaj Gönder</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=CalSans:wght@700&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:,">
+    <style>
+        :root {
+            --bg: #0b1020;
+            --panel: #11172a;
+            --text: #eaf0ff;
+            --muted: #9aa4bd;
+            --border: rgba(255,255,255,.12);
+            --accent: #6ea8fe;
+            --accent-strong: #3b82f6;
+            --success: #22c55e;
+            --danger: #ef4444;
+            --radius: 14px;
+            --shadow: 0 12px 40px -12px rgba(0,0,0,.45);
+            --ring: 0 0 0 3px rgba(110,168,254,.35);
+        }
+
+        body[data-theme="light"] {
+            --bg: #f5f7ff;
+            --panel: #fff;
+            --text: #0f172a;
+            --muted: #64748b;
+            --border: rgba(15,23,42,.12);
+            --accent: #3b82f6;
+            --accent-strong: #2563eb;
+            --success: #16a34a;
+            --danger: #dc2626;
+            --shadow: 0 10px 30px -14px rgba(2,8,23,.18);
+            --ring: 0 0 0 3px rgba(37,99,235,.25);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box
+        }
+
+        html, body {
+            height: 100%
+        }
+
+        body {
+            margin: 0;
+            font-family: Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+            color: var(--text);
+            background: radial-gradient(1200px 700px at 10% -10%, #18204022 0%, transparent 60%), radial-gradient(900px 600px at 110% 20%, #1b2a5522 0%, transparent 55%), var(--bg);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            letter-spacing: .2px;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: linear-gradient(180deg,rgba(0,0,0,.35),transparent);
+            backdrop-filter: blur(6px);
+            border-bottom: 1px solid var(--border)
+        }
+
+        .wrap {
+            max-width: 1100px;
+            margin-inline: auto;
+            padding: 16px
+        }
+
+        .head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .logo {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg,#78ffd6,#a8c0ff);
+            color: #0b1020;
+            font-weight: 800;
+            box-shadow: 0 10px 24px -10px rgba(120,255,214,.5)
+        }
+
+        h1 {
+            margin: 0;
+            font-family: CalSans,Inter,sans-serif;
+            font-size: clamp(20px,2.2vw + 10px,28px)
+        }
+
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center
+        }
+
+        .field, .textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 12px;
+            font-size: 15px;
+            color: var(--text);
+            background: transparent;
+            border: 1px solid var(--border);
+            outline: none;
+            transition: box-shadow .15s,border-color .15s
+        }
+
+            .field:focus, .textarea:focus {
+                box-shadow: var(--ring);
+                border-color: var(--accent)
+            }
+
+        .textarea {
+            min-height: 120px;
+            resize: vertical
+        }
+
+        .btn {
+            appearance: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            border-radius: 12px;
+            padding: 10px 14px;
+            transition: transform .1s,background .15s;
+            color: #06121e;
+            background: var(--accent);
+            box-shadow: 0 10px 24px -12px rgba(110,168,254,.55)
+        }
+
+            .btn:hover {
+                background: var(--accent-strong)
+            }
+
+            .btn:active {
+                transform: translateY(1px) scale(.99)
+            }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--muted);
+            border: 1px solid var(--border)
+        }
+
+            .btn-ghost:hover {
+                color: var(--text);
+                border-color: var(--accent)
+            }
+
+        .btn-success {
+            background: var(--success);
+            color: #041018;
+            box-shadow: 0 10px 24px -12px rgba(34,197,94,.5)
+        }
+
+        .btn-danger {
+            background: transparent;
+            color: var(--danger);
+            border: 1px solid color-mix(in oklab, var(--danger) 60%, transparent)
+        }
+
+            .btn-danger:hover {
+                border-color: var(--danger);
+                background: color-mix(in oklab, var(--danger) 10%, transparent)
+            }
+
+        .chip {
+            font-size: 12px;
+            padding: 6px 8px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            color: var(--muted)
+        }
+
+        .container {
+            display: grid;
+            gap: 16px;
+            margin-top: 14px;
+            grid-template-columns: 1fr
+        }
+
+        @media(min-width:900px) {
+            .container {
+                grid-template-columns: 1.2fr .8fr
+            }
+        }
+
+        .panel {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 14px
+        }
+
+            .panel h2 {
+                margin: 0 0 10px 0;
+                font-size: 16px;
+                opacity: .9
+            }
+
+        .row {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: linear-gradient(180deg,rgba(255,255,255,.03),transparent 40%);
+            transition: transform .12s,border-color .15s,background .2s
+        }
+
+            .row:hover {
+                transform: translateY(-1px);
+                border-color: var(--accent)
+            }
+
+        .row-main {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            min-width: 0
+        }
+
+        .note {
+            font-size: 13px;
+            color: var(--muted);
+            margin-top: 2px;
+            max-width: 60ch
+        }
+
+        .backdrop {
+            position: fixed;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            background: rgba(0,0,0,.45);
+            backdrop-filter: blur(4px)
+        }
+
+        .modal {
+            width: min(440px,92vw);
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: var(--shadow);
+            animation: pop .18s ease both
+        }
+
+        @keyframes pop {
+            from {
+                transform: translateY(6px) scale(.985);
+                opacity: 0
+            }
+
+            to {
+                transform: none;
+                opacity: 1
+            }
+        }
+
+        .toast {
+            position: fixed;
+            right: 16px;
+            bottom: 16px;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            padding: 12px 14px;
+            border-radius: 12px;
+            box-shadow: var(--shadow)
+        }
+
+        .stack {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap
+        }
+
+        .grow {
+            flex: 1 1 auto
+        }
+
+        .between {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px
+        }
+    </style>
+
+    <!-- CDN'ler -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+    <div id="root">Yükleniyor…</div>
+
+    <script type="text/babel" data-presets="react">
+    const { useState, useEffect, useMemo, useRef } = React;
+    const API = "http://127.0.0.1:8000";
+    const THEME_KEY = "ui-theme";
+    const initialTheme = localStorage.getItem(THEME_KEY) || "dark";
+
+    /* CSV yardımcıları */
+    function csvEscape(s=""){ const needs=/[",\n]/.test(s); const out=String(s).replaceAll('"','""'); return needs?`"${out}"`:out; }
+    function toCSV(rows){ const header=["id","name","phone","note"]; const lines=[header.join(",")]; for(const r of rows){ lines.push([r.id||"",r.name||"",r.phone||"",r.note||""].map(csvEscape).join(",")); } return lines.join("\n"); }
+    function parseCSV(text){
+      const rows=[]; let i=0, field="", row=[], inside=false;
+      const pf=()=>{row.push(field); field="";}; const pr=()=>{rows.push(row); row=[];};
+      while(i<text.length){
+        const ch=text[i];
+        if(inside){ if(ch==='"'&&text[i+1]==='"'){field+='"';i+=2;continue;} if(ch==='"'){inside=false;i++;continue;} field+=ch;i++;continue; }
+        if(ch===','){pf();i++;continue;} if(ch==='\n'||ch==='\r'){pf();pr(); if(ch==='\r'&&text[i+1]==='\n')i+=2; else i++; continue;}
+        if(ch==='"'){inside=true;i++;continue;} field+=ch;i++;
+      }
+      pf(); if(row.length>1 || (row.length===1 && row[0]!=='')) pr();
+      if(!rows.length) return [];
+      const header = rows[0].map(h=>h.trim().toLowerCase());
+      const idx = {id:header.indexOf("id"), name:header.indexOf("name"), phone:header.indexOf("phone"), note:header.indexOf("note")};
+      const out=[]; for(let r=1;r<rows.length;r++){ const rr=rows[r]; const obj={ id: idx.id>=0?rr[idx.id]:"", name: rr[idx.name]||"", phone: rr[idx.phone]||"", note: rr[idx.note]||"" }; if(obj.name || obj.phone) out.push(obj); }
+      return out;
+    }
+
+    const Toast = ({text,onClose}) => { useEffect(()=>{ const t=setTimeout(onClose, 2500); return ()=>clearTimeout(t); },[]); return <div className="toast">{text}</div>; };
+
+    function Header({ theme, onToggleTheme, backendStatus, onExportCSV, onImportClick }){
+      return (
+        <header>
+          <div className="wrap head">
+            <div className="brand"><div className="logo">W</div><h1>WhatsApp Mesaj Gönder</h1></div>
+            <div className="toolbar">
+              <span className="chip">{backendStatus}</span>
+              <button className="btn-ghost btn" onClick={onToggleTheme}>{theme==="dark"?"🌗 Karanlık":"🌞 Açık"}</button>
+              <button className="btn-ghost btn" onClick={onExportCSV}>⬇️ Dışa Aktar (CSV)</button>
+              <button className="btn-ghost btn" onClick={onImportClick}>⬆️ İçe Aktar (CSV)</button>
+            </div>
+          </div>
+        </header>
+      );
+    }
+
+    function Toolbar({ search, setSearch, selectedFirst, setSelectedFirst }){
+      return (
+        <div className="panel" style={{margin:'12px 0'}}>
+          <div className="stack">
+            <input className="field grow" placeholder="Kişilerde ara: İsim, telefon, açıklama…" value={search} onChange={e=>setSearch(e.target.value)} />
+            <label className="stack" style={{marginLeft:'auto'}}>
+              <input type="checkbox" checked={selectedFirst} onChange={e=>setSelectedFirst(e.target.checked)} />
+              <span>Seçilileri en üste taşı</span>
+            </label>
+          </div>
+        </div>
+      );
+    }
+
+    function PersonList({
+      people, selected, setSelected,
+      selectionOrder, setSelectionOrder,
+      onEdit, onAddClick, onDelete,
+      search, selectedFirst
+    }){
+      const filtered = useMemo(()=>{
+        const q=(search||"").toLowerCase().trim();
+        let list = people.filter(p=>{
+          if(!q) return true;
+          return (p.name||"").toLowerCase().includes(q) ||
+                 (p.phone||"").toLowerCase().includes(q) ||
+                 (p.note||"").toLowerCase().includes(q);
+        });
+        if(selectedFirst){
+          list = [...list].sort((a,b)=>{
+            const aSel = selected.includes(a.id), bSel = selected.includes(b.id);
+            if(aSel && bSel){
+              const ai = selectionOrder.indexOf(a.id), bi = selectionOrder.indexOf(b.id);
+              return ai - bi;
+            }
+            if(aSel !== bSel) return aSel ? -1 : 1;
+            return (a.name||"").localeCompare((b.name||""),"tr");
+          });
+        }else{
+          list = [...list].sort((a,b)=>(a.name||"").localeCompare((b.name||""),"tr"));
+        }
+        return list;
+      },[people,search,selected,selectedFirst,selectionOrder]);
+
+      const allChecked = filtered.length>0 && filtered.every(p=>selected.includes(p.id));
+
+      const toggle = (id)=>{
+        if(selected.includes(id)){
+          setSelected(selected.filter(s=>s!==id));
+          setSelectionOrder(selectionOrder.filter(s=>s!==id));
+        }else{
+          setSelected([...selected,id]);
+          setSelectionOrder([...selectionOrder,id]);
+        }
+      };
+
+      const toggleAll = (e)=>{
+        if(e.target.checked){
+          const ids = filtered.map(p=>p.id).filter(id=>!selected.includes(id));
+          if(ids.length){ setSelected([...selected,...ids]); setSelectionOrder([...selectionOrder,...ids]); }
+        }else{
+          const ids = filtered.map(p=>p.id).filter(id=>selected.includes(id));
+          if(ids.length){ setSelected(selected.filter(id=>!ids.includes(id))); setSelectionOrder(selectionOrder.filter(id=>!ids.includes(id))); }
+        }
+      };
+
+      return (
+        <div style={{display:'grid',gap:10}}>
+          <div className="between">
+            <div className="stack">
+              <label className="stack">
+                <input type="checkbox" checked={allChecked} onChange={toggleAll}/>
+                Tümünü seç (filtrelenenler)
+              </label>
+              <span className="chip">Toplam: {people.length}</span>
+            </div>
+            <button className="btn btn-success" onClick={onAddClick}>+ Kişi Ekle</button>
+          </div>
+
+          {filtered.map(p=>(
+            <div key={p.id} className="row" title={p.note || ""}>
+              <div className="row-main">
+                <input type="checkbox" checked={selected.includes(p.id)} onChange={()=>toggle(p.id)} style={{marginTop:3}}/>
+                <div style={{minWidth:0}}>
+                  <div style={{whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>
+                    <strong>{p.name}</strong> – {p.phone}
+                  </div>
+                  {p.note && <div className="note">{p.note}</div>}
+                </div>
+              </div>
+              <div className="stack">
+                <button className="btn-ghost btn" onClick={()=>onEdit(p)}>Güncelle</button>
+                <button className="btn btn-danger" onClick={()=>onDelete(p)}>Sil</button>
+              </div>
+            </div>
+          ))}
+
+          {filtered.length===0 && (
+            <div className="row" style={{justifyContent:'center', color:'var(--muted)'}}>Kayıt bulunamadı.</div>
+          )}
+        </div>
+      );
+    }
+
+    function AddPersonModal({ onClose, onAdded, pushToast }){
+      const [name,setName]=useState(''); const [phone,setPhone]=useState(''); const [note,setNote]=useState('');
+      const handleAdd=async()=>{
+        if(!name.trim()||!phone.trim()){ pushToast('Ad ve telefon zorunlu'); return; }
+        try{
+          const res=await fetch(API+'/people',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,phone,note})});
+          if(!res.ok) throw new Error('Sunucu yanıtı başarısız');
+          const saved=await res.json(); onAdded(saved); onClose(); pushToast('Kişi eklendi');
+        }catch(e){ pushToast('Kişi eklenemedi. Backend açık mı?'); }
+      };
+      return (
+        <div className="backdrop" onClick={(e)=>{ if(e.target.classList.contains('backdrop')) onClose(); }}>
+          <div className="modal">
+            <h2 style={{marginTop:0}}>Kişi Ekle</h2>
+            <div className="stack" style={{flexDirection:'column', alignItems:'stretch'}}>
+              <input className="field" placeholder="Ad Soyad" value={name} onChange={e=>setName(e.target.value)}/>
+              <input className="field" placeholder="Telefon (90...)" value={phone} onChange={e=>setPhone(e.target.value)}/>
+              <textarea className="field" rows="3" placeholder="Açıklama" value={note} onChange={e=>setNote(e.target.value)}></textarea>
+              <div className="stack" style={{justifyContent:'flex-end'}}>
+                <button className="btn-ghost btn" onClick={onClose}>İptal</button>
+                <button className="btn btn-success" onClick={handleAdd}>Kaydet</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    function EditPersonModal({ person, onClose, onUpdated, pushToast }){
+      const [name,setName]=useState(person.name);
+      const [phone,setPhone]=useState(person.phone);
+      const [note,setNote]=useState(person.note||'');
+      const handleUpdate=async()=>{
+        try{
+          const res = await fetch(API + `/people/${person.id}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ ...person, name, phone, note })
+          });
+          if(!res.ok) throw new Error('Sunucu yanıtı başarısız');
+          const saved=await res.json(); onUpdated(saved); onClose(); pushToast('Kişi güncellendi');
+        }catch(e){ pushToast('Güncellenemedi. Backend açık mı?'); }
+      };
+      return (
+        <div className="backdrop" onClick={(e)=>{ if(e.target.classList.contains('backdrop')) onClose(); }}>
+          <div className="modal">
+            <h2 style={{marginTop:0}}>Kişi Güncelle</h2>
+            <div className="stack" style={{flexDirection:'column', alignItems:'stretch'}}>
+              <input className="field" value={name} onChange={e=>setName(e.target.value)}/>
+              <input className="field" value={phone} onChange={e=>setPhone(e.target.value)}/>
+              <textarea className="field" rows="3" value={note} onChange={e=>setNote(e.target.value)}></textarea>
+              <div className="stack" style={{justifyContent:'flex-end'}}>
+                <button className="btn-ghost btn" onClick={onClose}>İptal</button>
+                <button className="btn" style={{background:'var(--accent)'}} onClick={handleUpdate}>Güncelle</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    function MessageForm({ selectedCount, onSendWeb, onAddClick }){
+      const [message,setMessage]=useState('');
+      const disabled = !message.trim() || selectedCount===0;
+      return (
+        <div style={{display:'grid', gap:10}}>
+          <textarea className="textarea" rows="6" placeholder="Mesajınızı yazın..." value={message} onChange={e=>setMessage(e.target.value)}></textarea>
+          <div className="stack" style={{justifyContent:'space-between', flexWrap:'wrap'}}>
+            <span className="chip">Seçili kişi: {selectedCount}</span>
+            <div className="stack">
+              <button className="btn" onClick={()=>onSendWeb(message)} disabled={disabled}>WhatsApp Web ile Gönder</button>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    function App(){
+      const [theme, setTheme] = useState(initialTheme);
+      useEffect(()=>{ document.body.setAttribute("data-theme", theme); localStorage.setItem(THEME_KEY, theme); }, [theme]);
+
+      const [people,setPeople]=useState([]);
+      const [selected,setSelected]=useState([]);
+      const [selectionOrder,setSelectionOrder]=useState([]);
+      const [showAdd,setShowAdd]=useState(false);
+      const [editing,setEditing]=useState(null);
+      const [toast,setToast]=useState(null);
+      const [search,setSearch]=useState('');
+      const [selectedFirst,setSelectedFirst]=useState(false);
+      const [backendStatus, setBackendStatus] = useState("Yükleniyor…");
+      const pushToast = (t)=> setToast(t);
+
+      const fileRef = useRef(null);
+      const handleExportCSV = ()=>{
+        const csv = toCSV(people);
+        const blob = new Blob([csv], {type:"text/csv;charset=utf-8;"});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url; a.download = "kisiler.csv";
+        document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+        setToast("CSV indirildi");
+      };
+      const handleImportClick = ()=> fileRef.current?.click();
+      const handleImportChange = async (e)=>{
+        const file = e.target.files?.[0]; if(!file) return;
+        try{
+          const text = await file.text();
+          const rows = parseCSV(text);
+          if(!rows.length){ setToast("CSV boş veya başlıklar eksik"); return; }
+          const byId = new Map(people.map(p=>[p.id, p]));
+          const updates = [];
+          for(const r of rows){
+            const id = r.id && r.id.trim() ? r.id.trim() : (Date.now().toString(36)+Math.random().toString(36).slice(2,7));
+            const dto = { id, name:r.name?.trim()||"", phone:r.phone?.trim()||"", note:r.note||"" };
+            if(byId.has(id)){
+              try{ const res=await fetch(API+`/people/${id}`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(dto)}); if(res.ok) updates.push(await res.json()); }catch{}
+            }else{
+              try{ const res=await fetch(API+'/people',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:dto.name, phone:dto.phone, note:dto.note})}); if(res.ok) updates.push(await res.json()); }catch{}
+            }
+          }
+          if(updates.length){
+            try{ const r=await fetch(API+'/people'); const js=await r.json(); setPeople(Array.isArray(js)?js:[]); }catch{}
+            setToast(`CSV içe aktarıldı (${updates.length})`);
+          }else{
+            setToast("İçe aktarılamadı");
+          }
+        }catch{ setToast("CSV okunamadı"); }
+        finally{ e.target.value = ""; }
+      };
+
+      useEffect(()=>{
+        const missing = selected.filter(id => !selectionOrder.includes(id));
+        if(missing.length) setSelectionOrder(prev => [...prev, ...missing]);
+      }, [selected]);
+
+      useEffect(()=>{
+        (async()=>{
+          try{
+            const r = await fetch(API + '/people', { method: 'GET' });
+            if(!r.ok){ setPeople([]); setBackendStatus("HTTP " + r.status); return; }
+            const js = await r.json();
+            if(Array.isArray(js)){ setPeople(js); setBackendStatus("Hazır"); }
+            else { setPeople([]); setBackendStatus("Beklenmeyen veri"); }
+          }catch(err){
+            setPeople([]); setBackendStatus("Backend kapalı?");
+          }
+        })();
+      },[]);
+
+      const handleSendViaWeb = async (message)=>{
+  if(!message.trim()){ setToast('Mesaj boş olamaz'); return; }
+  if(selected.length===0){ setToast('En az bir kişi seç'); return; }
+  try{
+    const r = await fetch(API + '/send_web', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ message, ids: selected })
+    });
+    const js = await r.json();
+
+    if(js.error){ setToast(js.error); return; }
+
+    if(js.status === 'need_qr'){
+      setToast('QR gerekiyor: Açılan WhatsApp Web penceresinde QR kodunu okut, sonra tekrar dene');
+    } else if (js.status === 'need_qr_timeout') {
+      setToast('QR okunamadı (120 sn). Pencere açıkken telefonundan WhatsApp Web > Cihazlar > QR Oku yap.');
+      setToast('QR gerekiyor: Açılan WhatsApp Web penceresinde QR kodunu okut, sonra tekrar dene');
+    } else if(js.status === 'ok'){
+      const ok = (js.results||[]).filter(x=>x.status==='sent').length;
+      setToast(`Gönderildi: ${ok}/${selected.length}`);
+    } else if(js.status === 'no_recipients'){
+      setToast('Alıcı bulunamadı');
+    } else {
+      setToast('Gönderim hatası');
+    }
+  }catch(e){
+    setToast('Gönderilemedi (Web otomasyon).');
+  }
+};
+
+      const handleDelete = async (person)=>{
+        if(!confirm(`“${person.name}” silinsin mi?`)) return;
+        try{
+          const r = await fetch(API+`/people/${person.id}`, { method:'DELETE' });
+          if(!r.ok) throw new Error('Silinemedi');
+          setPeople(prev => prev.filter(x=>x.id!==person.id));
+          setSelected(prev => prev.filter(id=>id!==person.id));
+          setSelectionOrder(prev => prev.filter(id=>id!==person.id));
+          setToast('Kişi silindi');
+        }catch{
+          setToast('Silme başarısız. Backend açık mı?');
+        }
+      };
+
+      return (
+        <>
+          <Header
+            theme={theme}
+            onToggleTheme={()=>setTheme(theme==="dark"?"light":"dark")}
+            backendStatus={backendStatus}
+            onExportCSV={handleExportCSV}
+            onImportClick={handleImportClick}
+          />
+
+          <main className="wrap">
+            <Toolbar search={search} setSearch={setSearch} selectedFirst={selectedFirst} setSelectedFirst={setSelectedFirst} />
+
+            <div className="container">
+              <section className="panel">
+                <h2>Kişiler</h2>
+                <PersonList
+                  people={people}
+                  selected={selected}
+                  setSelected={setSelected}
+                  selectionOrder={selectionOrder}
+                  setSelectionOrder={setSelectionOrder}
+                  onEdit={p=>setEditing(p)}
+                  onAddClick={()=>setShowAdd(true)}
+                  onDelete={handleDelete}
+                  search={search}
+                  selectedFirst={selectedFirst}
+                />
+              </section>
+
+              <section className="panel">
+                <h2>Mesaj</h2>
+                <MessageForm
+                  selectedCount={selected.length}
+                  onSendWeb={handleSendViaWeb}
+                  onAddClick={()=>setShowAdd(true)}
+                />
+              </section>
+            </div>
+          </main>
+
+          {showAdd && <AddPersonModal onClose={()=>setShowAdd(false)} onAdded={p=>setPeople([...people,p])} pushToast={t=>setToast(t)} />}
+          {editing && <EditPersonModal person={editing} onClose={()=>setEditing(null)} onUpdated={up=>setPeople(people.map(x=>x.id===up.id?up:x))} pushToast={t=>setToast(t)} />}
+
+          {toast && <Toast text={toast} onClose={()=>setToast(null)} />}
+
+          <input ref={fileRef} type="file" accept=".csv,text/csv" style={{display:'none'}} onChange={handleImportChange}/>
+        </>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+    </script>
+</body>
+</html>

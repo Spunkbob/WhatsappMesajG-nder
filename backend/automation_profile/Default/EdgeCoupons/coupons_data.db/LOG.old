@@ -1,0 +1,6 @@
+2025/09/01-23:53:41.128 24ac Reusing MANIFEST C:\Users\emirs\Desktop\denemeee_fixed\backend\automation_profile\Default\EdgeCoupons/coupons_data.db/MANIFEST-000001
+2025/09/01-23:53:41.130 24ac Recovering log #48
+2025/09/01-23:53:41.131 24ac Reusing old log C:\Users\emirs\Desktop\denemeee_fixed\backend\automation_profile\Default\EdgeCoupons/coupons_data.db/000048.log 
+2025/09/01-23:53:41.230 7458 Level-0 table #52: started
+2025/09/01-23:53:41.233 7458 Level-0 table #52: 672220 bytes OK
+2025/09/01-23:53:41.235 7458 Delete type=0 #48

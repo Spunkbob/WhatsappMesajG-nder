@@ -1,0 +1,15 @@
+2025/09/01-23:55:43.267 46d8 Reusing MANIFEST C:\Users\emirs\Desktop\denemeee_fixed\backend\automation_profile\Default\EdgeCoupons/coupons_data.db/MANIFEST-000001
+2025/09/01-23:55:43.268 46d8 Recovering log #51
+2025/09/01-23:55:43.269 46d8 Reusing old log C:\Users\emirs\Desktop\denemeee_fixed\backend\automation_profile\Default\EdgeCoupons/coupons_data.db/000051.log 
+2025/09/01-23:55:43.311 254 Level-0 table #55: started
+2025/09/01-23:55:43.315 254 Level-0 table #55: 672220 bytes OK
+2025/09/01-23:55:43.317 254 Delete type=0 #51
+2025/09/01-23:55:43.317 6b8 Compacting 4@0 + 1@1 files
+2025/09/01-23:55:43.332 6b8 Generated table #56@0: 3 keys, 672220 bytes
+2025/09/01-23:55:43.332 6b8 Compacted 4@0 + 1@1 files => 672220 bytes
+2025/09/01-23:55:43.333 6b8 compacted to: files[ 0 1 1 0 0 0 0 ]
+2025/09/01-23:55:43.333 6b8 Delete type=2 #45
+2025/09/01-23:55:43.334 6b8 Delete type=2 #47
+2025/09/01-23:55:43.334 6b8 Delete type=2 #49
+2025/09/01-23:55:43.334 6b8 Delete type=2 #52
+2025/09/01-23:55:43.334 6b8 Delete type=2 #55
